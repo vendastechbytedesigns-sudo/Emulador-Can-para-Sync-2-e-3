@@ -4,6 +4,7 @@ Antes de falar sobre pinagem, vamos definir cada conector, primeiramente este é
 <img width="1280" height="960" alt="WhatsApp Image 2026-12-13 at 20 22 46" src="https://github.com/user-attachments/assets/61a0811b-6a92-44bd-8af0-40794159fba1" />
 
 Este conector possui 54 pinos, iremos utilizar alguns, outros não consegui identificar a função e/ou não foi relevante para o uso fora do carro
+
 Já estes são os conectores da ACM (Audio Control Module), sendo sincero, muitas IAs falaram que a pinagem é diferente entre os modelos de ACM, mas em meus testes completamente arriscaodos, não muda muita coisa não, muda mais o chicote do carro do que a ACM em si. Fato ironico: usei neste projeto uma ACM de focus com tela de 4" não touch e uma tela de Fusion 8" Sync 2 (MyFord Touch), também testei com uma APIM de sync 3, tudo com um pouco de programação funciona de forma perfeita. Voltando ao foco:
 <img width="1280" height="960" alt="WhatsApp Image 2026-12-13 at 20 22 46 (1)" src="https://github.com/user-attachments/assets/e9080e95-f3c0-40ed-a6d5-67a36de3d575" />
 
