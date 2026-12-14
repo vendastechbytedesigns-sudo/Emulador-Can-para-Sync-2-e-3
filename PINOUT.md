@@ -13,26 +13,48 @@ Temos então o Conector A, onde varias coisas importantes como o barramento 12V+
 Definido os conectores, vamos as pinagens:
 
 - *APIM - 54 Pinos*
+  
 1 - 12V Always On - Fonte recomendada para ligação conjunta de APIM, ACM e FCIM: 12v 30A real
+
 3 - Pino 7 Conector B ACM
+
 4 - Pino 21 Conector B ACM
+
 10 e 11 - Hub USB*
+
 16 e 17 - MS-CAN H e L (respectivamente) (não utilizado no meu projeto, mas caso for utilizar a FCIM (Front Control Interface Module/Frente do radio), a MS CAN é diretamente conectada com a FCIM
+
 19 e 20 - HS-CAN H e L (respectivamente) - Ligar no CAN H e L do MCP2515 e fechar o jumper que completa a terminação 120k ohm da rede can, sem juntar até funciona mas pode causar falhas no barramento, caso for utilizar com o módulo gateway para diagnóstico, não faça o jumper
+
 23 - Pino 11 Conector B ACM
+
 24 - Pino 25 Conector B ACM
+
 25 - Pino 12 Conector B ACM
+
 26 - Pino 26 Conector B ACM
+
 28 e 29 - Hub USB*
+
 51 - Pino 6 Conector B ACM
+
 52 - Pino 19 Conector B ACM
 
+
+
 - *ACM - Conector A*
+
 1 - 12v Always On
+
 3 - 12V ACC (Ligar no 12v da fonte)
+
 9, 10, 11, 12 - Speaker +
+
 13 - GND
+
 14 e 15 - HS-CAN H e L (mesma coisa da APIM)
+
 18, 19, 20, 21 - Speaker -
+
 
 *: Não coloquei a pinagem do Hub USB pois a pinagem que utilizei não conseguiu faze-lo funcionar, ainda estou confirmando e nas próximas atualizações já haverá a pinagem dele, mas de fato, ele vai ligado diretamente na APIM
