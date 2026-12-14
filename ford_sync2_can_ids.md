@@ -1,4 +1,4 @@
-# Tabela de IDs CAN Utilizados (Ford SYNC 2 APIM + Focus ACM)
+# Tabela de IDs CAN Utilizados 
 
 | CAN ID (Hex) | DLC | Intervalo / Disparo | Payload (Hex) | Módulo Simulado | Função e Utilização no Projeto |
 | :--- | :---: | :---: | :--- | :--- | :--- |
@@ -15,13 +15,4 @@
 | **`0x109`** | 8 | `500 ms` | `00 03 01 00 00 00 00 28` | PCM / ABS | **Velocidade do Veículo (0 km/h):** Informa carro parado para liberar menus bloqueados em movimento (ex.: pareamento Bluetooth e configurações). |
 | **`0x2A4`** | 8 | Único (`25x` após 4s) | `20 8C 36 23 04 21 0F 04` | FCIM / Volante | **Ajuste de Volume (100%):** Enviado em rajada de 25 frames (a cada `40 ms`) após o boot para subir o volume master do ACM sem painel físico. |
 
----
 
-## Notas Técnicas
-
-* **Arquitetura (APIM & ACM):**
-  * **APIM (*Accessory Protocol Interface Module*):** Processa a interface do sistema SYNC 2 (tela sensível ao toque, Bluetooth, USB, comandos de voz e navegação) e envia comandos de áudio pela rede CAN.
-  * **ACM (*Audio Control Module*):** Responsável pela sintonização AM/FM, leitura de mídia, recepção do áudio do APIM e amplificação para os alto-falantes.
-* **Velocidade e Hardware:** Barramento configurado a **500 kbps** (HS-CAN) utilizando **ESP32 + MCP2515** (cristal de **8 MHz**) com resistor de terminação de **120 Ω** na bancada.
-* **Controle de Buffer TX:** Como o controlador MCP2515 possui apenas **3 buffers de hardware (`TXB0`–`TXB2`)**, a rotina de envio aguarda a liberação de slot (`ERROR_ALLTXBUSY`) antes de despachar novos quadros, garantindo que nenhuma mensagem periódica seja descartada.
-* **Isolamento de Colisões:** IDs nativos do próprio ACM (como `0x42F` e `0x3CA`) não são transmitidos pelo emulador para evitar conflito de arbitragem no barramento.
